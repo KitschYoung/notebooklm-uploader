@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM Uploader",
+  "version": "1.0.0",
+  "description": "一键上传网页文章到 Google NotebookLM",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://notebooklm.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["readability.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
